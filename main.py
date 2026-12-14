@@ -30,6 +30,12 @@ def validate(text):
         problems.append("control character")
     if "http://" in text or "https://" in text:
         problems.append("contains a link")
+    # The brief asks for a single sentence: exactly one terminal
+    # full stop, at the very end, and no other sentence punctuation.
+    if not text.endswith(".") or text.count(".") != 1:
+        problems.append("not a single sentence ending in one full stop")
+    if "!" in text or "?" in text:
+        problems.append("extra sentence punctuation")
     return problems
 
 
